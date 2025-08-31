@@ -1,0 +1,55 @@
+# Dependencies
+/vendor/
+
+# Node (if ever used)
+/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.enc
+*.keystore
+*.jks
+*.p8
+*.json.secret
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.code-workspace
+
+# Logs & caches
+*.log
+logs/
+storage/
+cache/
+tmp/
+temp/
+*.sql
+*.sqlite
+*.db
+*.bak
+*.dump
+
+# Build artifacts & archives
+dist/
+build/
+*.zip
+*.tar
+*.tar.gz
+
+# Sass cache
+.sass-cache/
+*.map
+
+# Composer artifacts (keep composer.lock, ignore vendor)
+composer.phar

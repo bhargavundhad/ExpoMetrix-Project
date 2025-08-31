@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpoMetrix Organizer Dashboard</title>
+  <link rel="shortcut icon" href="logowebsite.jpeg">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link href="css/tiny-slider.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Global Styles */
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background-color: #eff2f1;
+      color: #6a6a6a;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      transition: 0.3s all ease;
+      color: #2f2f2f;
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+
+    /* Dashboard Container */
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #3b5d50;
+      width: 250px;
+      flex-shrink: 0;
+      padding: 20px;
+      color: #fff;
+      position: relative;
+      transition: width 0.3s ease;
+    }
+
+    .sidebar:hover {
+      width: 300px;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      padding-bottom: 20px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li {
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .menu li a {
+      display: block;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-weight: 500;
+      color: #ffffff;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .menu li a:hover {
+      background-color: #314d43;
+      transform: scale(1.05);
+    }
+
+    /* Generate Layout Button */
+    .generate-btn {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      padding: 12px 20px;
+      border-radius: 30px;
+      background-color: #f9bf29;
+      color: #2f2f2f;
+      font-weight: 600;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .generate-btn:hover {
+      background-color: #f8b810;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Content Area */
+    .content {
+      flex-grow: 1;
+      background: #ffffff;
+      padding: 40px;
+      overflow-y: auto;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #dce5e4;
+      background-color: #ffffff;
+    }
+
+    .header .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #3b5d50;
+    }
+
+    .header nav a {
+      margin-left: 15px;
+      font-weight: 500;
+      color: #3b5d50;
+      transition: color 0.3s ease;
+    }
+
+    .header nav a:hover {
+      color: #314d43;
+    }
+
+    /* Animated Dashboard Cards */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 250px;
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    /* Color variations for cards */
+    .card.upcoming {
+      background: #f9bf29;
+      color: #2f2f2f;
+    }
+
+    .card.active {
+      background: #3b5d50;
+      color: #ffffff;
+    }
+
+    .card.pending {
+      background: #eff2f1;
+      border: 2px solid #3b5d50;
+      color: #3b5d50;
+    }
+
+    .layout-container {
+      position: relative;
+      border: 2px solid #000;
+      margin: 20px auto;
+      background-color: #ADE8F4;
+      overflow: auto;
+    }
+
+    .stall {
+      position: absolute;
+      background-color: white;
+      border: 2px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .small-stall {
+      background-color: #E6F7FF;
+    }
+
+    .large-stall {
+      background-color: #FFFBEB;
+    }
+
+    .staff-space {
+      position: absolute;
+      background-color: #ADE8F4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .walking-space {
+      position: absolute;
+      background-color: #CCFF33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .gate {
+      position: absolute;
+      background-color: #FF9999;
+      border: 2px solid #FF0000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      color: #800000;
+    }
+
+    .modal-xl {
+      max-width: 90%;
+    }
+
+    .layout-controls {
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    #scaleFactor {
+      width: 100%;
+    }
+
+    .scale-label {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #6c757d;
+    }
+
+    .info-section {
+      background-color: #e9ecef;
+      border-radius: 5px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0077B6;
+      margin-bottom: 10px;
+    }
+
+    .booking-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+      margin-top: 20px;
+    }
+
+    .booking-table th,
+    .booking-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .booking-table thead {
+      background-color: #44c3d6;
+      color: white;
+    }
+
+    .btn-approve {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-reject {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-approve:hover,
+    .btn-reject:hover {
+      opacity: 0.9;
+    }
+
+    .notification-icon {
+      position: relative;
+      font-size: 20px;
+      color: #3b5d50;
+      margin-left: 20px;
+    }
+
+    .notification-icon .badge {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      background: red;
+      color: white;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 50%;
+    }
+
+    .notification-dropdown {
+      display: none;
+      position: absolute;
+      right: 20px;
+      top: 70px;
+      background: white;
+      width: 280px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      border-radius: 10px;
+      z-index: 1000;
+    }
+
+    .notification-dropdown ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .notification-dropdown li {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .notification-dropdown li:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* Add these styles to your existing <style> section */
+.notification-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  background-color: #f5f5f5;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: #888;
+}
+
+#notifications-panel .card {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#booking-requests .card {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.highlighted-row {
+  background-color: #ffffcc !important;
+  transition: background-color 1s ease;
+}
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <h2>ExpoMetrix</h2>
+      <ul class="menu">
+        <li><a href="organizer_dashboard.php?redirect=layout">Dashboard Overview</a></li>
+        <li><a href="venue_existing_layouts.php">New/Existing Exhibition</a></li>
+      </ul>
+      <!-- Link to the separate Generate Layout file -->
+      <a id="autoLayoutBtn" class="generate-btn" href="final_automatic_layout.html">Generate Automatic Layout</a>
+      <a class="generate-btn" href="customized_layout.html">Generate Cutsom Layout</a>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="content">
+      <!-- Header with logo and top navigation -->
+      <div class="header">
+        <div class="logo">Organizer Dashboard</div>
+        <nav>
+          <a href="organizer_profile.php">Profile</a>
+          <a href="#" class="notification-icon" onclick="toggleNotifications(event)">
+            <i class="fas fa-bell"></i>
+            <span id="notificationCount" class="badge">0</span>
+          </a>
+          <div id="notificationDropdown" class="notification-dropdown">
+            <div style="text-align:right; padding:5px 10px;">
+              <button onclick="closeNotifications()" style="border:none; background:none; font-size:16px;">&times;</button>
+            </div>
+            <ul id="notificationList"></ul>
+          </div>
+          
+
+          <a href="logout.php">Logout</a>
+        </nav>
+      </div>
+
+      <!-- Dashboard Overview Section -->
+
+
+      <section id="overview">
+        <h1 style="color:#3b5d50; font-weight:700;">Welcome to ExpoMetrix Organizer</h1>
+        <p>Manage your events, projects, and more with an intuitive dashboard that adapts to your workflow.</p>
+       </section>
+
+      
+
+      <section id="notifications-panel" class="mt-4" style="display: none;">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h4>Notifications</h4>
+          </div>
+          <div class="card-body">
+            <div id="dashboard-notifications-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Move this section inside the content div, after the overview section and before the closing div -->
+<section id="booking-requests" class="mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h2>Vendor Booking Requests</h2>
+    </div>
+    <div class="card-body">
+      <div id="requestsList"></div>
+    </div>
+  </div>
+</section>
+
+      <!-- Additional Sections (Projects, Events, etc.) can be added here -->
+    </div>
+
+
+
+
+
+
+  </div>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadBookingRequests();
+    });
+
+    function loadBookingRequests() {
+      fetch('get_booking_requests.php')
+        .then(response => response.json())
+        .then(data => {
+          const container = document.getElementById('requestsList');
+          container.innerHTML = '';
+
+          if (!data || data.length === 0 || data.error) {
+            container.innerHTML = "<p>No pending requests found.</p>";
+            return;
+          }
+
+          // Create table
+          const table = document.createElement('table');
+          table.className = "booking-table";
+          table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Vendor Name</th>
+                        <th>Vendor ID</th>
+                        <th>Stall ID</th>
+                        <th>Booking Date</th>
+                        <th>Approve</th>
+                        <th>Reject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${data.map(request => `
+                        <tr id="booking-${request.Booking_id}">
+                            <td>${request.Booking_id}</td>
+                            <td>${request.User_Name}</td>
+                            <td>${request.Vendor_id}</td>
+                            <td>${request.Stall_id}</td>
+                            <td>${request.Booking_date}</td>
+                            <td><button onclick="updateBookingStatus(${request.Booking_id}, 'Approved')" class="btn-approve">Approve</button></td>
+                            <td><button onclick="updateBookingStatus(${request.Booking_id}, 'rejected')" class="btn-reject">Reject</button></td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+
+          container.appendChild(table);
+        });
+    }
+
+    function updateBookingStatus(bookingId, newStatus) {
+  fetch('update_booking_status.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: `bookingId=${bookingId}&newStatus=${newStatus}`
+  })
+    .then(response => response.text())
+    .then(result => {
+      alert(result);
+      loadBookingRequests();     // Refresh booking list
+      fetchNotifications();      // Refresh notifications
+    });
+}
+
+  </script>
+
+
+
+
+  <footer class="footer-section">
+    <div class="container relative">
+
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="subscription-form">
+            <h3 class="d-flex align-items-center"><span class="me-1"><img src="image/envelope-outline.svg" alt="Image"
+                  class="img-fluid"></span><span>Stay Updated</span></h3>
+
+            <div class="social-connect mb-4">
+              <p>Follow us on social media for the latest exhibition trends and ExpoMetrix updates</p>
+              <ul class="list-unstyled d-flex social-icons">
+                <li class="me-3"><a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li class="me-3"><a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a></li>
+                <li class="me-3"><a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a></li>
+                <li class="me-3"><a href="#" class="social-icon"><i class="fa-brands fa-linkedin"></i></a></li>
+              </ul>
+            </div>
+
+            <div class="contact-options">
+              <p><i class="fa-solid fa-envelope me-2"></i> Email: <a href="#">harshvisaveliya04@gmail.com</a></p>
+              <p><i class="fa-solid fa-phone me-2"></i> Phone: +91 9023841284</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5 mb-5">
+        <div class="col-lg-4">
+          <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">ExpoMetrix<span></span></a></div>
+          <p class="mb-4">From Blueprint to Booked — Instantly.</p>
+          <p>Explore a smarter way to manage your expo, where technology and creativity converge to create a
+            streamlined, user-friendly experience. Join us in revolutionizing the way exhibitions are
+            planned and executed.</p>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row links-wrap">
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li><a href="about.html">About us</a></li>
+                <li><a href="services.html">Services</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li><a href="#">Support</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+              <ul class="list-unstyled">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Our team</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top copyright">
+        <div class="row pt-4">
+          <div class="col-lg-6">
+            <p class="mb-2 text-center text-lg-start">Copyright &copy;
+              <script>document.write(new Date().getFullYear());</script>. All Rights Reserved. &mdash;
+              Designed with love by <a href="index.html">ExpoMetrix</a> Distributed By <a
+                href="index.html">ExpoMetrix</a>
+            </p>
+          </div>
+
+          <div class="col-lg-6 text-center text-lg-end">
+            <ul class="list-unstyled d-inline-flex ms-auto">
+              <li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+
+    function fetchNotifications() {
+  fetch('get_notifications.php')
+    .then(res => res.json())
+    .then(data => {
+      const badge = document.getElementById("notificationCount");
+      const list = document.getElementById("notificationList");
+
+      if (!data || data.length === 0) {
+        badge.style.display = 'none';
+        list.innerHTML = '<li>No pending booking requests</li>';
+        return;
+      }
+
+      badge.textContent = data.length;
+      badge.style.display = 'inline';
+
+      list.innerHTML = '';
+      data.forEach(n => {
+        const li = document.createElement("li");
+        li.textContent = n.message;
+        li.dataset.bookingId = n.booking_id;
+
+        li.onclick = function() {
+          const targetRow = document.getElementById("booking-" + this.dataset.bookingId);
+          if (targetRow) {
+            targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetRow.classList.add("highlighted-row");
+            setTimeout(() => targetRow.classList.remove("highlighted-row"), 2000);
+          }
+          document.getElementById("notificationDropdown").style.display = "none";
+        };
+
+        list.appendChild(li);
+      });
+    });
+}
+
+function toggleNotifications(event) {
+  event.preventDefault();
+  const dropdown = document.getElementById("notificationDropdown");
+  const notificationsPanel = document.getElementById("notifications-panel");
+  
+  // Toggle dropdown
+  dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  
+  // Show notifications panel in dashboard
+  notificationsPanel.style.display = "block";
+
+  // Update the dashboard notifications list
+  updateDashboardNotifications();
+}
+
+
+    document.addEventListener("DOMContentLoaded", fetchNotifications);
+
+    function closeNotifications() {
+  document.getElementById("notificationDropdown").style.display = "none";
+}
+
+function updateDashboardNotifications() {
+  fetch('get_notifications.php')
+    .then(res => res.json())
+    .then(data => {
+      const dashboardList = document.getElementById("dashboard-notifications-list");
+      
+      if (!data || data.length === 0) {
+        dashboardList.innerHTML = '<div class="alert alert-info">No pending booking requests</div>';
+        return;
+      }
+      
+      let html = '<table class="table table-striped"><thead><tr>' +
+                '<th>Date</th><th>Request Details</th><th>Action</th></tr></thead><tbody>';
+      
+      data.forEach(n => {
+        const formattedDate = new Date(n.created_at).toLocaleDateString();
+        html += `<tr>
+          <td>${formattedDate}</td>
+          <td>${n.message}</td>
+          <td><button onclick="focusOnBooking(${n.booking_id})" class="btn btn-sm btn-primary">View</button></td>
+        </tr>`;
+      });
+      
+      html += '</tbody></table>';
+      dashboardList.innerHTML = html;
+    });
+}
+
+function focusOnBooking(bookingId) {
+  const targetRow = document.getElementById("booking-" + bookingId);
+  if (targetRow) {
+    targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    targetRow.classList.add("highlighted-row");
+    setTimeout(() => targetRow.classList.remove("highlighted-row"), 2000);
+  }
+  
+  // Close the dropdown
+  document.getElementById("notificationDropdown").style.display = "none";
+}
+
+  </script>
+
+</body>
+
+</html>
